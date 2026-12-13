@@ -1,0 +1,93 @@
+# Hybrid runtime: API + tests in Docker; Chrome / Ollama / Jev on the host.
+# Host publish is loopback-only: 127.0.0.1:8787
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: oldo-growth-agent:local
+    container_name: oldo-growth-api
+    ports:
+      - "127.0.0.1:8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLDO_IN_DOCKER: "1"
+      OLDO_BIND_HOST: "0.0.0.0"
+      OLDO_API_PORT: "8787"
+      OLDO_OLLAMA_BASE_URL: "http://host.docker.internal:11434/v1"
+      PYTHONPATH: /app/backend
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      # Pinned upstream checkouts (optional; enables doctor/adapters)
+      - ./integrations:/app/integrations
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
+
+  # One-shot: docker compose run --rm test
+  test:
+    image: oldo-growth-agent:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["test"]
+    environment:
+      OLDO_IN_DOCKER: "1"
+      OLDO_BIND_HOST: "0.0.0.0"
+      OLDO_OLLAMA_BASE_URL: "http://host.docker.internal:11434/v1"
+      PYTHONPATH: /app/backend
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      - ./integrations:/app/integrations
+      - ./tests:/app/tests:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    working_dir: /app
+    command: ["pytest", "-q", "--tb=short"]
+
+  # One-shot doctor: docker compose run --rm doctor
+  doctor:
+    image: oldo-growth-agent:local
+    profiles: ["tools"]
+    environment:
+      OLDO_IN_DOCKER: "1"
+      OLDO_BIND_HOST: "0.0.0.0"
+      OLDO_OLLAMA_BASE_URL: "http://host.docker.internal:11434/v1"
+      PYTHONPATH: /app/backend
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      - ./integrations:/app/integrations
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    working_dir: /app
+    command: ["python", "-m", "app.cli", "doctor"]
+
+  # One-shot dry batch: docker compose run --rm batch
+  batch:
+    image: oldo-growth-agent:local
+    profiles: ["tools"]
+    environment:
+      OLDO_IN_DOCKER: "1"
+      OLDO_BIND_HOST: "0.0.0.0"
+      OLDO_OLLAMA_BASE_URL: "http://host.docker.internal:11434/v1"
+      PYTHONPATH: /app/backend
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      - ./integrations:/app/integrations
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    working_dir: /app
+    command: ["python", "-m", "app.cli", "run", "--dry-run", "--batch", "morning"]

@@ -1,0 +1,258 @@
+﻿{
+  "domain": "anime theories and web-series debates",
+  "feeds": {
+    "category": null,
+    "sources": [
+      "reddit",
+      "hackernews",
+      "digg",
+      "x"
+    ],
+    "subreddits": [
+      "all"
+    ]
+  },
+  "generated_at": "2026-12-09T12:08:44.269812Z",
+  "kind": "discovery",
+  "outcome": "ok",
+  "results": [
+    {
+      "command": "/last30days \"Agent memory protocols\"",
+      "corroboration_count": 3,
+      "covered": false,
+      "engagement": {
+        "grounding": {},
+        "jobs": {
+          "open_roles": 2
+        },
+        "x": {
+          "likes": 200,
+          "quotes": 4,
+          "replies": 18,
+          "reposts": 35
+        }
+      },
+      "evidence_urls": [
+        "https://example.com/article/agent-memory-protocols",
+        "https://x.com/example/status/agent-memory-protocols-1",
+        "https://boards.greenhouse.io/example/jobs/agent-memory-protocols-1",
+        "https://boards.greenhouse.io/example/jobs/agent-memory-protocols-2"
+      ],
+      "last_surfaced": null,
+      "momentum": "building",
+      "podcast_angle": null,
+      "previously_surfaced_count": 0,
+      "rank": 1,
+      "sources": [
+        "grounding",
+        "jobs",
+        "x"
+      ],
+      "top_comment": null,
+      "topic": "Agent memory protocols",
+      "velocity_score": 290.95,
+      "why_spiking": "4 evidence items on grounding, jobs and x generated 259 native interactions. Agent memory protocols",
+      "x_article_angle": null
+    },
+    {
+      "command": "/last30days \"Browser-using agents\"",
+      "corroboration_count": 3,
+      "covered": false,
+      "engagement": {
+        "grounding": {},
+        "jobs": {
+          "open_roles": 2
+        },
+        "x": {
+          "likes": 200,
+          "quotes": 4,
+          "replies": 18,
+          "reposts": 35
+        }
+      },
+      "evidence_urls": [
+        "https://x.com/example/status/browser-using-agents-1",
+        "https://example.com/article/browser-using-agents",
+        "https://boards.greenhouse.io/example/jobs/browser-using-agents-1",
+        "https://boards.greenhouse.io/example/jobs/browser-using-agents-2"
+      ],
+      "last_surfaced": null,
+      "momentum": "building",
+      "podcast_angle": null,
+      "previously_surfaced_count": 0,
+      "rank": 2,
+      "sources": [
+        "grounding",
+        "jobs",
+        "x"
+      ],
+      "top_comment": null,
+      "topic": "Browser-using agents",
+      "velocity_score": 290.95,
+      "why_spiking": "4 evidence items on grounding, jobs and x generated 259 native interactions. Browser-using agents",
+      "x_article_angle": null
+    },
+    {
+      "command": "/last30days \"Local agent runtimes\"",
+      "corroboration_count": 3,
+      "covered": false,
+      "engagement": {
+        "grounding": {},
+        "jobs": {
+          "open_roles": 2
+        },
+        "x": {
+          "likes": 200,
+          "quotes": 4,
+          "replies": 18,
+          "reposts": 35
+        }
+      },
+      "evidence_urls": [
+        "https://example.com/article/local-agent-runtimes",
+        "https://x.com/example/status/local-agent-runtimes-1",
+        "https://boards.greenhouse.io/example/jobs/local-agent-runtimes-1",
+        "https://boards.greenhouse.io/example/jobs/local-agent-runtimes-2"
+      ],
+      "last_surfaced": null,
+      "momentum": "building",
+      "podcast_angle": null,
+      "previously_surfaced_count": 0,
+      "rank": 3,
+      "sources": [
+        "grounding",
+        "jobs",
+        "x"
+      ],
+      "top_comment": null,
+      "topic": "Local agent runtimes",
+      "velocity_score": 290.95,
+      "why_spiking": "4 evidence items on grounding, jobs and x generated 259 native interactions. Local agent runtimes",
+      "x_article_angle": null
+    },
+    {
+      "command": "/last30days \"Multi-agent orchestration\"",
+      "corroboration_count": 3,
+      "covered": false,
+      "engagement": {
+        "grounding": {},
+        "jobs": {
+          "open_roles": 2
+        },
+        "x": {
+          "likes": 200,
+          "quotes": 4,
+          "replies": 18,
+          "reposts": 35
+        }
+      },
+      "evidence_urls": [
+        "https://x.com/example/status/multi-agent-orchestration-1",
+        "https://example.com/article/multi-agent-orchestration",
+        "https://boards.greenhouse.io/example/jobs/multi-agent-orchestration-1",
+        "https://boards.greenhouse.io/example/jobs/multi-agent-orchestration-2"
+      ],
+      "last_surfaced": null,
+      "momentum": "building",
+      "podcast_angle": null,
+      "previously_surfaced_count": 0,
+      "rank": 4,
+      "sources": [
+        "grounding",
+        "jobs",
+        "x"
+      ],
+      "top_comment": null,
+      "topic": "Multi-agent orchestration",
+      "velocity_score": 290.95,
+      "why_spiking": "4 evidence items on grounding, jobs and x generated 259 native interactions. Multi-agent orchestration",
+      "x_article_angle": null
+    },
+    {
+      "command": "/last30days \"Agent security sandboxes\"",
+      "corroboration_count": 3,
+      "covered": false,
+      "engagement": {
+        "grounding": {},
+        "jobs": {
+          "open_roles": 2
+        },
+        "x": {
+          "likes": 200,
+          "quotes": 4,
+          "replies": 18,
+          "reposts": 35
+        }
+      },
+      "evidence_urls": [
+        "https://example.com/article/agent-security-sandboxes",
+        "https://x.com/example/status/agent-security-sandboxes-1",
+        "https://boards.greenhouse.io/example/jobs/agent-security-sandboxes-1",
+        "https://boards.greenhouse.io/example/jobs/agent-security-sandboxes-2"
+      ],
+      "last_surfaced": null,
+      "momentum": "building",
+      "podcast_angle": null,
+      "previously_surfaced_count": 0,
+      "rank": 5,
+      "sources": [
+        "grounding",
+        "jobs",
+        "x"
+      ],
+      "top_comment": null,
+      "topic": "Agent security sandboxes",
+      "velocity_score": 290.95,
+      "why_spiking": "4 evidence items on grounding, jobs and x generated 259 native interactions. Agent security sandboxes",
+      "x_article_angle": null
+    },
+    {
+      "command": "/last30days \"Voice agent latency\"",
+      "corroboration_count": 3,
+      "covered": false,
+      "engagement": {
+        "grounding": {},
+        "jobs": {
+          "open_roles": 2
+        },
+        "x": {
+          "likes": 200,
+          "quotes": 4,
+          "replies": 18,
+          "reposts": 35
+        }
+      },
+      "evidence_urls": [
+        "https://example.com/article/voice-agent-latency",
+        "https://x.com/example/status/voice-agent-latency-1",
+        "https://boards.greenhouse.io/example/jobs/voice-agent-latency-1",
+        "https://boards.greenhouse.io/example/jobs/voice-agent-latency-2"
+      ],
+      "last_surfaced": null,
+      "momentum": "building",
+      "podcast_angle": null,
+      "previously_surfaced_count": 0,
+      "rank": 6,
+      "sources": [
+        "grounding",
+        "jobs",
+        "x"
+      ],
+      "top_comment": null,
+      "topic": "Voice agent latency",
+      "velocity_score": 290.95,
+      "why_spiking": "4 evidence items on grounding, jobs and x generated 259 native interactions. Voice agent latency",
+      "x_article_angle": null
+    }
+  ],
+  "schema_version": "1.1",
+  "source_status": {
+    "digg": "ok",
+    "hackernews": "ok",
+    "reddit": "ok",
+    "x": "ok"
+  },
+  "warnings": [],
+  "weak_signal": null,
+  "window_days": 30
+}

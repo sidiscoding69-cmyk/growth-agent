@@ -1,0 +1,196 @@
+app:
+  name: Oldo Growth Agent
+  website: https://oldo.social
+  timezone: Asia/Kolkata
+  mode: local_only
+
+schedule:
+  enabled: true
+  times: ["09:00", "14:00", "20:00"]
+  run_timeout_minutes: 30
+  prevent_overlap: true
+
+limits:
+  max_candidates_per_platform_per_run: 8
+  target_qualified_opportunities_per_platform_per_day: 20
+  max_context_fetches_per_platform_per_run: 8
+  max_drafts_per_platform_per_run: 6
+  max_jev_steps_per_run: 8
+  max_model_concurrency: 1
+  max_cloud_concurrency: 1
+  max_cloud_quality_items_per_run: 40
+
+campaigns:
+  - id: anime_web_series
+    name: Anime and web-series discussions
+    enabled: true
+    keywords:
+      - anime theory
+      - ending explained
+      - character analysis
+      - unpopular opinion
+      - plot twist
+    platforms: [reddit]
+    priority: high
+
+  - id: history_mysteries
+    name: History and mysteries
+    enabled: true
+    keywords:
+      - historical mystery
+      - history debate
+      - ancient history
+      - alternative interpretation
+    platforms: [reddit]
+    priority: high
+
+  - id: philosophy_psychology
+    name: Philosophy and psychology
+    enabled: true
+    keywords:
+      - existential question
+      - human behaviour
+      - psychology discussion
+      - philosophy debate
+    platforms: [reddit]
+    priority: high
+
+  - id: gaming_books_culture
+    name: Gaming, books and internet culture
+    enabled: true
+    keywords:
+      - game lore
+      - book interpretation
+      - internet culture
+      - fandom discussion
+    platforms: [reddit]
+    priority: medium
+
+integrations:
+  openmagpie:
+    # Paused — Reddit-only focus for live testing.
+    enabled: false
+    one_pass_only: true
+    background_jobs: false
+    connectors:
+      rss: true
+      hacker_news: true
+      product_hunt: false
+      reddit: false
+      youtube: false
+      x: false
+
+  octosift:
+    enabled: true
+    dry_run_enabled: true
+    # Operator recorded commercial-use permission for live OctoSift testing (2026-12-09).
+    live_collection_enabled: true
+    live_access_approval_recorded: true
+    one_shot_only: true
+
+  last30days:
+    # Paused — Reddit-only focus for live testing.
+    enabled: false
+    run_once_daily: true
+    run_in_batch: morning
+    use_paid_reranking: false
+    reddit_source_enabled: false
+    publish_library: false
+
+  jev_social:
+    # Paused — Reddit-only focus for live testing.
+    enabled: false
+    read_only: true
+    selected_research_identity_id: team_member_1
+    max_steps_per_run: 8
+    result_limit: 4
+    platforms_allowed: [instagram]
+    openrouter_enabled: true
+    local_kev_enabled: true
+    kev_system_one_url: http://127.0.0.1:8009/v1/systemone
+    kev_model: kev-latest
+    kev_timeout_ms: 120000
+
+  youtube_data_api:
+    # Paused — Reddit-only focus for live testing.
+    enabled: false
+    discovery_only: true
+    api_key_secret_name: YOUTUBE_DATA_API_KEY
+    publishing_api_enabled: false
+    max_results_per_query: 5
+    max_queries_per_run: 4
+    fetch_comment_sample: true
+    max_comment_threads: 5
+    default_queries:
+      - anime theories explained
+      - history mysteries debate
+      - philosophy psychology discussion
+      - gaming lore explained
+
+reddit:
+  live_collection_enabled: true
+  block_reason: "Live Reddit via OctoSift one-shot only; Magpie Reddit connector stays off."
+  # Narrow allowlist — edit in dashboard/Communities as you confirm rules.
+  approved_subreddits:
+    - anime
+    - CharacterRant
+    - truegaming
+    - books
+    - television
+    - IndieGaming
+  manual_url_intake_enabled: true
+
+instagram:
+  research_enabled: false
+  publishing_mode: assisted_manual
+
+youtube:
+  discovery_enabled: false
+  publishing_mode: assisted_manual
+
+models:
+  mode: local_only
+  local:
+    provider: ollama
+    base_url: http://127.0.0.1:11434/v1
+    model: qwen3.5:2b
+    fallback_model: qwen3.5:0.8b
+    context_tokens: 4096
+    concurrency: 1
+  cloud_quality:
+    enabled_when_configured: true
+    provider: openrouter
+    model: google/gemini-3.1-flash-lite
+    max_items_per_run: 40
+    max_input_tokens_per_item: 4000
+    max_output_tokens_per_item: 600
+    max_spend_usd_per_run: 0.20
+    max_spend_usd_per_day: 0.60
+    max_spend_usd_per_month: 15.00
+    stop_when_budget_exhausted: true
+    use_search_grounding: false
+    use_tools: false
+    report_synthesis: false
+    # Editable rate snapshot (USD per million tokens). Verify on OpenRouter before production use.
+    input_usd_per_million: 0.25
+    output_usd_per_million: 1.50
+  jev:
+    preferred_decision_provider: local_kev
+    cloud_fallback_provider: openrouter
+    cloud_fallback_model: google/gemini-3.1-flash-lite
+    share_cloud_budget: true
+    cloud_decision_input_tokens_per_step: 2000
+    cloud_decision_output_tokens_per_step: 400
+
+publishing:
+  mode: open_and_copy
+  manual_submission_required: true
+  auto_publish_enabled: false
+  duplicate_thread_block: true
+  require_approval: true
+  allow_round_robin_assignment: false
+  allow_bulk_publish: false
+
+retention:
+  raw_artifact_days: 90
+  keep_aggregate_metrics: true

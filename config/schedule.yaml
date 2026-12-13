@@ -1,0 +1,18 @@
+timezone: Asia/Kolkata
+enabled: true
+prevent_overlap: true
+run_timeout_minutes: 30
+
+batches:
+  morning:
+    time: "09:00"
+    objective: Discover fresh discussions and build the day's topic brief
+    run_last30days: true
+  afternoon:
+    time: "14:00"
+    objective: Find newly active opportunities using the morning brief
+    run_last30days: false
+  evening:
+    time: "20:00"
+    objective: Find fresh discussions, review engagement outcomes and prepare daily summary
+    run_last30days: false

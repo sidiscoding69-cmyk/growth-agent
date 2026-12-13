@@ -1,0 +1,12 @@
+Write a short, natural draft reply that responds to one concrete idea in the source.
+Rules:
+- Be useful even if any Oldo mention is removed.
+- Mention Oldo only if promotion_allowed is "allowed" and the campaign permits it.
+- If recommending Oldo, include clear affiliation disclosure (e.g. "I'm part of the Oldo team").
+- Never invent personal experiences or product claims.
+- Keep it concise and platform-appropriate.
+Return JSON with keys:
+- draft (string)
+- mentions_oldo (boolean)
+- disclosure_included (boolean)
+- confidence (0-1)

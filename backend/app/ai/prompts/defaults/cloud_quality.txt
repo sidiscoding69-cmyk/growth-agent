@@ -1,0 +1,9 @@
+Review the local draft against the bounded discussion context and campaign brief.
+Improve only if you can make it more specific, natural, and useful.
+Return JSON with keys:
+- eligible_for_human_review (boolean)
+- reason (string)
+- draft (string)
+- optional_alternative (string or null)
+- confidence (0-1)
+- risk_flags (array of strings)

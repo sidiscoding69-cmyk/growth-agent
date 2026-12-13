@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #ff4500;
+  --brand-soft: rgba(255, 69, 0, 0.12);
+  --brand-fg: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #f6f7f8;
+  --ink: #1a1a1b;
+  --ink-muted: #576f76;
+  --ink-faint: #878a8c;
+  --line: #edeff1;
+  --danger: #ea0027;
+  --ok: #46d160;
+  --glow: rgba(255, 69, 0, 0.18);
+}
+
+.dark {
+  --brand: #39ff14;
+  --brand-soft: rgba(57, 255, 20, 0.12);
+  --brand-fg: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-raised: #121412;
+  --surface-muted: #161916;
+  --ink: #f2f7f2;
+  --ink-muted: #9aab9a;
+  --ink-faint: #6b7a6b;
+  --line: #1f261f;
+  --danger: #ff4d6d;
+  --ok: #39ff14;
+  --glow: rgba(57, 255, 20, 0.16);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line bg-surface-raised;
+  }
+
+  .panel-pad {
+    @apply panel p-5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition
+      focus-visible:outline-none disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 35%, transparent);
+  }
+
+  .btn-primary {
+    @apply btn bg-brand text-brand-fg shadow-sm hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface-muted text-ink;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--brand);
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-muted hover:bg-surface-muted hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn border text-danger;
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  }
+
+  .btn-danger:hover {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink
+      placeholder:text-ink-faint focus:border-brand focus:outline-none focus:ring-2;
+  }
+
+  .field:focus {
+    --tw-ring-color: color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.08em] text-ink-faint;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}

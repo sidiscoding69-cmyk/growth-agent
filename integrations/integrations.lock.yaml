@@ -1,0 +1,108 @@
+# Pinned upstream releases. Update only after verifying license, Windows support,
+# documented CLI/API, and a successful adapter dry-run/fixture test.
+
+pins:
+  openmagpie:
+    repository: https://github.com/obris-dev/openmagpie
+    commit: 54b991bc188b2b0813fad88e6885b431618a29c2
+    release: v0.13.0
+    license: Apache-2.0
+    status: pinned_dry_run_verified
+    windows_notes: >
+      GNU make not required: adapter invokes the same docker compose exec manage.py
+      commands as make local-tick. Docker Desktop present on operator machine.
+      Background make up-jobs is forbidden.
+    approved_connectors: [rss, hacker_news]
+    disabled_connectors: [reddit, youtube, x, product_hunt]
+    one_pass_command_equivalent:
+      - docker compose exec -T core uv run --package openmagpie-core python apps/core/manage.py poll_due_feeds
+      - "... process_due_watches / process_due_backfills / process_due_runs / process_due_digests ..."
+    live_stack_status: needs_operator_quickstart
+    notes: "Fixture webhook parser tested. Full local-tick needs docker compose up after OpenMagpie quickstart."
+
+  octosift:
+    repository: https://github.com/Octosift/OctoSift
+    commit: dab83e3556344b6774454b06bb33584ceb3a3d88
+    release: null
+    package_version: "0.1.0"
+    license: AGPL-3.0-only
+    status: pinned_fixture_verified
+    checkout: integrations/octosift/repo
+    one_shot_command: pnpm scan --once --json
+    policy:
+      live_collection_default: false
+      requires_commercial_permission: true
+      continuous_worker_forbidden: true
+      session_store: octosift_encrypted_only
+    notes: >
+      No GitHub releases yet; pin main tip. Separate process; AGPL notice in
+      integrations/octosift/AGPL_NOTICE.md. Live gate until permission flags set.
+      Manual Reddit URL intake usable immediately.
+
+  last30days:
+    repository: https://github.com/mvanhorn/last30days-skill
+    commit: 9549d211bc68559e42d29463c6febee29d57a193
+    release: v4.9.0
+    license: MIT
+    status: pinned_windows_engine_verified
+    windows_notes: >
+      Skill entry points deferred upstream; Python engine preflight + mock discover
+      verified natively on Windows. WSL not required for our adapter path.
+    policy:
+      run_in_batch: morning
+      reasoning_provider: local
+      exclude_reddit: true
+      use_paid_reranking: false
+      strip_inherited_cloud_keys: true
+    notes: "Dry-run uses fixtures; live discover uses --emit=json --search hn with isolated env."
+
+  socai:
+    repository: https://github.com/socai-io/socai
+    commit: 340b9d7b65533a535bafded02659f76fb8b75cb3
+    release: v0.6.18
+    license: Apache-2.0
+    status: pinned_cli_host_binary
+    install: host_windows_cli_installer
+    notes: >
+      Binary on PATH (or SOCAI_BIN). Not cloned into the Growth Agent tree.
+      See integrations/socai-jev/socai/PIN.md. Never invoke `socai instagram comment`.
+
+  jev_social:
+    repository: https://github.com/socai-io/jev-social
+    commit: 2058ea22ad5d6586e1339029bc0cc2715637e0b9
+    release: v0.1.13
+    license: MIT
+    status: pinned_fixture_verified
+    checkout: integrations/socai-jev/repo
+    windows_notes: >
+      Host-only: Node 22+, Chrome session, socai CLI. Not executed inside Docker API
+      containers. Dry-run uses tests/fixtures/jev_instagram_run.json.
+    policy:
+      platforms_allowed: [instagram]
+      read_only: true
+      report_synthesis: false
+      openrouter_report_model: "off"
+      preferred_decision_provider: local_kev
+      cloud_fallback_model: google/gemini-3.1-flash-lite
+      share_cloud_budget: true
+      forbidden_actions: [comment, post, like, follow, message, publish, download_media]
+    kev:
+      repository: https://github.com/jaredpalmer/kev
+      commit: 2855ba2a55a80579176a459f78b95d03548cabb5
+      system_one_url: http://127.0.0.1:8009/v1/systemone
+      model: kev-latest
+      run_pin: jaredpalmer/kev-4b@139fdd94f1b6a6ad80cc15e08fcb99cac885a101
+      notes: "Optional host process. Benchmark/probe before OpenRouter fallback. Sequential with Qwen."
+    notes: "Read-only Instagram research. Prefer local Kev; OpenRouter Gemini fallback via shared budget."
+
+  youtube_data_api:
+    provider: Google YouTube Data API v3
+    status: adapter_fixture_verified
+    discovery_only: true
+    publishing_api_enabled: false
+    api_key_env: YOUTUBE_DATA_API_KEY
+    allowed_methods: [search.list, videos.list, commentThreads.list]
+    forbidden_methods: [commentThreads.insert, comments.insert, videos.insert]
+    notes: "Official discovery adapter. Key in .env only. See integrations/youtube/README.md."
+
+verified_at: "2026-12-09"

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+*.tsbuildinfo
+.next/
+
+# Local data and secrets
+data/
+*.sqlite
+*.sqlite3
+*.db
+.env.local
+.env.*.local
+
+# Integration clones / artifacts (pinned copies live under integrations/ when installed)
+integrations/*/repo/
+integrations/*/node_modules/
+integrations/*/dist/
+
+# Local toolchain (portable Node for OctoSift on Windows)
+tools/node-*/
+
+# Logs and OS
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Chrome / browser artifacts (never commit)
+**/cookies*
+**/Login Data*
+**/Web Data*

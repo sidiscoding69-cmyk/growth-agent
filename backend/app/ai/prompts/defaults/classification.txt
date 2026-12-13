@@ -1,0 +1,11 @@
+Classify whether this public conversation is a good opportunity for a thoughtful Oldo-related contribution.
+Return JSON with keys:
+- relevant (boolean)
+- audience_fit (0-100)
+- conversation_potential (0-100)
+- contextual_relevance (0-100)
+- engagement_quality (0-100)
+- promotion_suitability (0-100)
+- needs_nuanced_review (boolean)
+- reason (short string)
+- recommended_action (comment|reply|collaboration|monitor|ignore)

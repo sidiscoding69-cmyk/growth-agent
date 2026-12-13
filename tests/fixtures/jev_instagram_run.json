@@ -1,0 +1,91 @@
+{
+  "status": "completed",
+  "stopReason": "Jev chose to finish with the evidence captured so far.",
+  "elapsedMs": 63969,
+  "jevElapsedMs": 4200,
+  "socaiElapsedMs": 58000,
+  "maxSteps": 8,
+  "query": "anime theories history mysteries philosophy",
+  "actions": [
+    {
+      "status": "completed",
+      "confidence": 0.91,
+      "elapsedMs": 8200,
+      "summary": "Instagram search returned discovery cards",
+      "action": {
+        "kind": "search",
+        "target": null
+      }
+    },
+    {
+      "status": "completed",
+      "confidence": 0.88,
+      "elapsedMs": 12100,
+      "summary": "Opened profile cards for a niche anime-theory account",
+      "action": {
+        "kind": "profile",
+        "target": "https://www.instagram.com/anime_theory_lab/"
+      }
+    },
+    {
+      "status": "completed",
+      "confidence": 0.93,
+      "elapsedMs": 15400,
+      "summary": "Opened post and read visible comments",
+      "action": {
+        "kind": "read_post",
+        "target": "https://www.instagram.com/p/AbCdEfGhIjK/"
+      }
+    },
+    {
+      "status": "completed",
+      "confidence": 0.99,
+      "elapsedMs": 40,
+      "summary": "finish",
+      "action": {
+        "kind": "finish",
+        "target": null
+      }
+    }
+  ],
+  "result": {
+    "ok": true,
+    "query": "anime theories history mysteries philosophy",
+    "items": [
+      {
+        "url": "https://www.instagram.com/p/AbCdEfGhIjK/",
+        "caption": "Unpopular take: the ending of that anime season only works if you accept the unreliable narrator. Debate in the comments.",
+        "author": "anime_theory_lab",
+        "detail_read": true,
+        "date": "2026-12-01",
+        "like_count": 1840,
+        "comment_count": 212,
+        "top_comments": [
+          {"text": "The narrator framing is the whole point — most people miss it."},
+          {"text": "Counterpoint: the production notes contradict that reading."}
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/p/XyZaBcDeFgH/",
+        "caption": "History mystery: why do popular retellings skip the competing archaeological timeline?",
+        "author": "history_debate_ig",
+        "detail_read": false,
+        "date": "2026-11-28",
+        "like_count": 920,
+        "comment_count": 64,
+        "top_comments": []
+      },
+      {
+        "url": "https://www.instagram.com/reel/LmNoPqRsTuV/",
+        "title": "Philosophy short: free will vs habit loops",
+        "author": "psych_philosophy_clips",
+        "detail_read": false,
+        "like_count": 4500,
+        "comment_count": 310
+      }
+    ]
+  },
+  "report": {
+    "markdown": "# Evidence report\n\nPartial Instagram research with one opened post and two discovery cards.\nSources stay linked; no claims beyond captured captions and comments.\n"
+  }
+}

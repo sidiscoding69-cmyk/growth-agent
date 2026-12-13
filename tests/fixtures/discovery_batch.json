@@ -1,0 +1,62 @@
+[
+  {
+    "platform": "youtube",
+    "source_adapter": "fixture",
+    "source_external_id": "yt_fixture_anime_01",
+    "source_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&utm_source=test",
+    "author_display_name": "TheoryChannel",
+    "community_name": "TheoryChannel",
+    "title": "Anime ending explained: character analysis and unpopular opinion",
+    "content_excerpt": "Breaking down the final arc, the character analysis that most fans miss, and why this unpopular opinion actually fits the themes.",
+    "campaign_id": "anime_web_series",
+    "evidence": [{"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "excerpt": "ending explained"}],
+    "source_metadata": {"comment_count": 42},
+    "promotion_allowed": "unknown",
+    "recommended_action": "comment"
+  },
+  {
+    "platform": "hacker_news",
+    "source_adapter": "fixture",
+    "source_external_id": "hn_fixture_phil_01",
+    "source_url": "https://news.ycombinator.com/item?id=9990001",
+    "author_display_name": "hn_user",
+    "community_name": "Hacker News",
+    "title": "Ask HN: How do you find people for long philosophy debates?",
+    "content_excerpt": "Looking for thoughtful discussion on existential questions and human behaviour beyond Twitter threads.",
+    "campaign_id": "philosophy_psychology",
+    "evidence": [],
+    "source_metadata": {"comment_count": 18},
+    "promotion_allowed": "allowed",
+    "recommended_action": "comment"
+  },
+  {
+    "platform": "reddit",
+    "source_adapter": "manual",
+    "source_external_id": "reddit_fixture_history_01",
+    "source_url": "https://www.reddit.com/r/AskHistorians/comments/fixture01/historical_mystery/",
+    "author_display_name": "curious_reader",
+    "community_name": "r/AskHistorians",
+    "title": "Historical mystery: alternative interpretation of an ancient debate",
+    "content_excerpt": "What are the strongest arguments for and against this alternative interpretation of the ancient history mystery?",
+    "campaign_id": "history_mysteries",
+    "evidence": [],
+    "source_metadata": {"comment_count": 9},
+    "promotion_allowed": "prohibited",
+    "recommended_action": "comment"
+  },
+  {
+    "platform": "rss",
+    "source_adapter": "fixture",
+    "source_external_id": "rss_fixture_noise_01",
+    "source_url": "https://example.com/blog/giveaway-spam",
+    "author_display_name": "spam_bot",
+    "community_name": "example.com",
+    "title": "Win free stuff giveaway click here",
+    "content_excerpt": "Totally unrelated promotional bait with no discussion value.",
+    "campaign_id": "gaming_books_culture",
+    "evidence": [],
+    "source_metadata": {"comment_count": 0},
+    "promotion_allowed": "unknown",
+    "recommended_action": "ignore"
+  }
+]

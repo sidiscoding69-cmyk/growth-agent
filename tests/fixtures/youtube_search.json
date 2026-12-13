@@ -1,0 +1,47 @@
+{
+  "kind": "oldo.youtube_discovery",
+  "schema_version": "1.0",
+  "query": "anime theories explained",
+  "quota": {
+    "units_used": 106,
+    "breakdown": {
+      "search.list": 100,
+      "videos.list": 1,
+      "commentThreads.list": 5
+    },
+    "errors": []
+  },
+  "videos": [
+    {
+      "video_id": "dQw4w9WgXcQ",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "title": "Anime ending theories that actually hold up",
+      "description": "Walking through three competing readings of a popular season finale.",
+      "channel_id": "UCfixturechannel01",
+      "channel_title": "Theory Lab",
+      "published_at": "2026-11-20T12:00:00Z",
+      "comment_sample": [
+        {
+          "author": "viewer_one",
+          "text": "The unreliable narrator angle is the only one that fits episode 9.",
+          "published_at": "2026-11-21T08:00:00Z"
+        },
+        {
+          "author": "viewer_two",
+          "text": "Disagree — production notes contradict that.",
+          "published_at": "2026-11-21T09:30:00Z"
+        }
+      ]
+    },
+    {
+      "video_id": "ytHistoryFixture1",
+      "url": "https://www.youtube.com/watch?v=ytHistoryFixture1",
+      "title": "History mysteries: competing timelines explained",
+      "description": "Why popular retellings omit alternative archaeological chronologies.",
+      "channel_id": "UCfixturechannel02",
+      "channel_title": "Past Debates",
+      "published_at": "2026-11-18T15:30:00Z",
+      "comment_sample": []
+    }
+  ]
+}

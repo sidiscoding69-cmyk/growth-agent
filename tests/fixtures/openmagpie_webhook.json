@@ -1,0 +1,26 @@
+{
+  "watch": {"id": "01KTESTWATCH", "name": "oldo-hn-rss"},
+  "action_id": "01KTESTACTION",
+  "delivery": "instant",
+  "window": {"since": "2026-12-09T00:00:00Z", "until": "2026-12-09T12:00:00Z"},
+  "items": [
+    {
+      "key": "hn_feed:fixture_hn_42",
+      "source": {"label": "Hacker News", "kind": "hn_feed"},
+      "item": {
+        "title": "Ask HN: Where do people discuss anime theories thoughtfully?",
+        "url": "https://news.ycombinator.com/item?id=42420001",
+        "body": "Looking for forums and communities focused on character analysis and ending explanations, not just memes."
+      }
+    },
+    {
+      "key": "rss:fixture_rss_7",
+      "source": {"label": "Example Philosophy Blog", "kind": "rss"},
+      "item": {
+        "title": "Existential questions and human behaviour in online communities",
+        "url": "https://example.com/philosophy/existential-questions",
+        "body": "A long-form essay on how strangers find each other for sustained discussion."
+      }
+    }
+  ]
+}

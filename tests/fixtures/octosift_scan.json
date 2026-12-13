@@ -1,0 +1,52 @@
+{
+  "runId": "fixture-octosift-scan-001",
+  "status": "ok",
+  "counts": {
+    "fetched": 24,
+    "new": 18,
+    "prefilter": { "pass": 16, "skip": 2 },
+    "brandMentions": 0,
+    "triage": { "pass": 10, "skip": 6, "error": 0 },
+    "qualify": { "pass": 4, "error": 0 },
+    "veto": { "pass": 4, "skip": 0 },
+    "leads": 3,
+    "drafts": { "reply": 1, "dm": 0, "rejected": 0, "failed": 0 },
+    "redditErrors": 0,
+    "blocked": false
+  },
+  "costUsd": 0.0,
+  "costIncomplete": false,
+  "error": null,
+  "leads": [
+    {
+      "id": "lead-anime-1",
+      "productName": "Oldo",
+      "score": 82,
+      "title": "Hot take on the season ending — unreliable narrator or just bad writing?",
+      "subreddit": "anime",
+      "url": "https://www.reddit.com/r/anime/comments/abc123/hot_take_on_the_season_ending/",
+      "reason": "Active debate; asks for competing interpretations.",
+      "drafted": true
+    },
+    {
+      "id": "lead-history-1",
+      "productName": "Oldo",
+      "score": 71,
+      "title": "Why do popular history channels skip competing archaeological timelines?",
+      "subreddit": "AskHistorians",
+      "url": "https://www.reddit.com/r/AskHistorians/comments/def456/competing_archaeological_timelines/",
+      "reason": "High-quality discussion community; promotion usually prohibited.",
+      "drafted": false
+    },
+    {
+      "id": "lead-gaming-1",
+      "productName": "Oldo",
+      "score": 66,
+      "title": "Looking for deep-lore discussion communities beyond Discord spam",
+      "subreddit": "gamesuggestions",
+      "url": "https://www.reddit.com/r/gamesuggestions/comments/ghi789/deep_lore_discussion_communities/",
+      "reason": "User seeking discussion venues aligned with Oldo themes.",
+      "drafted": false
+    }
+  ]
+}

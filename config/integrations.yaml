@@ -1,0 +1,47 @@
+# Integration install locations and pin metadata.
+# Exact commits/releases are recorded in integrations/integrations.lock.yaml after pinning.
+
+openmagpie:
+  install_path: integrations/openmagpie/repo
+  pinned_release: v0.13.0
+  one_pass_command: docker compose exec (local-tick equivalent)
+  background_jobs_forbidden: true
+  status: pinned_dry_run_verified
+  live_stack_status: needs_operator_quickstart
+
+octosift:
+  install_path: integrations/octosift/repo
+  pinned_commit: dab83e3556344b6774454b06bb33584ceb3a3d88
+  package_version: "0.1.0"
+  one_shot_command: pnpm scan --once --json
+  live_collection_enabled: true
+  license: AGPL-3.0-only
+  status: live_gate_open_operator_setup
+
+last30days:
+  install_path: integrations/last30days/repo
+  pinned_release: v4.9.0
+  windows_support: native_python_engine_verified
+  paid_reranking: false
+  reddit_source_enabled: false
+  run_in_batch: morning
+  status: pinned_windows_engine_verified
+
+socai_jev:
+  install_path: integrations/socai-jev
+  jev_checkout: integrations/socai-jev/repo
+  socai_pin_note: integrations/socai-jev/socai/PIN.md
+  pinned_jev_release: v0.1.13
+  pinned_socai_release: v0.6.18
+  read_only: true
+  platforms_allowed: [instagram]
+  report_synthesis: false
+  preferred_decision_provider: local_kev
+  host_only: true
+  status: pinned_fixture_verified
+
+youtube_data_api:
+  status: adapter_fixture_verified
+  discovery_only: true
+  publishing_api_enabled: false
+  api_key_env: YOUTUBE_DATA_API_KEY
